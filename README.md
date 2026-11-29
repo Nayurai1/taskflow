@@ -112,3 +112,16 @@ error significa que no sabemos qué tareas hay.
 Limitación: marcar una tarea como completada solo cambia la copia en memoria.
 Al actualizar, la lista se vuelve a pedir y esa marca se pierde. La
 persistencia de cambios se estudiará en las sesiones de CRUD.
+
+
+## Operaciones de escritura (CRUD)
+
+TaskFlow crea, edita y elimina tareas con las operaciones HTTP de la API:
+
+- **Crear:** POST /todos con el título, `completed: false` y el `userId`.
+- **Editar el título:** PATCH /todos/:id con el título y el estado `completed`.
+- **Eliminar:** DELETE /todos/:id, con un diálogo de confirmación previo.
+
+La lista se actualiza solo después de que el servidor responde con éxito. Si una operación falla, se muestra un mensaje de error y no se anuncia éxito.
+
+La API (JSONPlaceholder) **simula** las escrituras: responde como si guardara el cambio, pero no lo conserva. Al actualizar la lista o reiniciar la app, los datos vuelven a su valor original. La descripción y la prioridad no existen en la API, por eso se mantienen solo de forma local.

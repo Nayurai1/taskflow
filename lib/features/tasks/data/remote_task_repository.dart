@@ -20,4 +20,44 @@ class RemoteTaskRepository implements TaskRepository {
     if (index == -1) return;
     _tasks[index] = task;
   }
+
+  @override
+  Future<Task> createTask(
+    String title,
+    String description,
+    String priority,
+  ) async {
+    final response = await _apiService.createTask(title);
+
+    // JSONPlaceholder siempre devuelve el mismo id (201). Se busca uno libre
+    // para que dos tareas nuevas no compartan el mismo id.
+    final usedIds = _tasks.map((task) => task.id).toSet();
+    var newId = response.id;
+    while (usedIds.contains(newId)) {
+      newId++;
+    }
+
+    final task = Task(
+      id: newId,
+      title: title,
+      description: description,
+      priority: priority,
+      isCompleted: false,
+      userId: response.userId,
+    );
+    _tasks = [..._tasks, task];
+    return task;
+  }
+
+  @override
+  Future<void> updateTask(Task task) async {
+    await _apiService.updateTask(task);
+    save(task);
+  }
+
+  @override
+  Future<void> deleteTask(int id) async {
+    await _apiService.deleteTask(id);
+    _tasks = _tasks.where((task) => task.id != id).toList();
+  }
 }
