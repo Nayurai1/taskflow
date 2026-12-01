@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import 'task_form_screen.dart';
 import 'tasks_view_model.dart';
 
 class TaskListScreen extends StatelessWidget {
@@ -28,26 +27,10 @@ class TaskListScreen extends StatelessWidget {
       body: _buildBody(context, viewModel),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final draft = await context.push<TaskDraft>('/new');
-          if (!context.mounted || draft == null) return;
-
-          try {
-            await context.read<TasksViewModel>().createTask(
-              draft.title,
-              draft.description,
-              draft.priority,
-            );
-            if (context.mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Tarea creada')));
-            }
-          } catch (_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No se pudo crear la tarea')),
-              );
-            }
-          }
+          final created = await context.push<bool>('/new');
+          if (!context.mounted || created != true) return;
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('Tarea creada')));
         },
         icon: const Icon(Icons.add),
         label: const Text('Nueva tarea'),
@@ -59,24 +42,23 @@ class TaskListScreen extends StatelessWidget {
     if (viewModel.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
+
     if (viewModel.errorMessage != null) {
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(viewModel.errorMessage!, textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () => context.read<TasksViewModel>().loadTasks(),
-                child: const Text('Reintentar'),
-              ),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(viewModel.errorMessage!),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => context.read<TasksViewModel>().loadTasks(),
+              child: const Text('Reintentar'),
+            ),
+          ],
         ),
       );
     }
+
     if (viewModel.isEmpty) {
       return Center(
         child: Column(
@@ -107,6 +89,7 @@ class TaskListScreen extends StatelessWidget {
                 task.isCompleted
                     ? Icons.check_circle
                     : Icons.radio_button_unchecked,
+                color: task.isCompleted ? Colors.green : null,
               ),
               title: Text(task.title),
               subtitle: Text('Prioridad: ${task.priority}'),
