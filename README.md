@@ -125,3 +125,17 @@ TaskFlow crea, edita y elimina tareas con las operaciones HTTP de la API:
 La lista se actualiza solo después de que el servidor responde con éxito. Si una operación falla, se muestra un mensaje de error y no se anuncia éxito.
 
 La API (JSONPlaceholder) **simula** las escrituras: responde como si guardara el cambio, pero no lo conserva. Al actualizar la lista o reiniciar la app, los datos vuelven a su valor original. La descripción y la prioridad no existen en la API, por eso se mantienen solo de forma local.
+
+
+## Pruebas automáticas
+
+TaskFlow tiene 9 pruebas que se ejecutan sin internet, porque usan un `FakeTaskRepository` en memoria en lugar de JSONPlaceholder.
+
+| Prueba | Qué comprueba |
+| --- | --- |
+| Modelo (`task_model_test.dart`) | `Task.fromJson` convierte `completed` y completa `description` y `priority` cuando la API no los envía |
+| ViewModel (`tasks_view_model_test.dart`) | Estado vacío, carga correcta, mensaje de un `TaskFailure` y mensaje genérico ante un error inesperado |
+| Formulario (`task_widgets_test.dart`) | Guardar no acepta un título vacío |
+| Lista (`task_widgets_test.dart`) | Se muestra el estado vacío y el error con el botón Reintentar |
+
+Para ejecutarlas: `flutter test`.
