@@ -139,3 +139,13 @@ TaskFlow tiene 9 pruebas que se ejecutan sin internet, porque usan un `FakeTaskR
 | Lista (`task_widgets_test.dart`) | Se muestra el estado vacío y el error con el botón Reintentar |
 
 Para ejecutarlas: `flutter test`.
+
+
+
+## Preferencias locales (Sesión 13)
+
+TaskFlow guarda el nombre mostrado con `SharedPreferencesAsync` bajo la clave `user_name`, y lo recupera al cerrar y volver a abrir la aplicación. Se edita en la pantalla Configuración (`/settings`), a la que se llega con el botón de engranaje de la lista.
+
+- Si todavía no hay nada guardado, se muestra el nombre inicial `Estudiante`.
+- Es una **preferencia local y no sensible**, no una sesión autenticada: la API de práctica no exige autenticación, así que no se guarda ningún token ni contraseña.
+- Código: `lib/core/user_preferences.dart` y `lib/core/settings_screen.dart`.
