@@ -149,3 +149,14 @@ TaskFlow guarda el nombre mostrado con `SharedPreferencesAsync` bajo la clave `u
 - Si todavía no hay nada guardado, se muestra el nombre inicial `Estudiante`.
 - Es una **preferencia local y no sensible**, no una sesión autenticada: la API de práctica no exige autenticación, así que no se guarda ningún token ni contraseña.
 - Código: `lib/core/user_preferences.dart` y `lib/core/settings_screen.dart`.
+
+
+
+## Búsqueda y filtros (Sesión 14)
+
+La lista permite buscar por título (sin distinguir mayúsculas) y activar "Solo pendientes". Ambas opciones se combinan, y el botón "Limpiar filtros" borra el campo y el switch para recuperar la lista completa.
+
+- El filtro es una **lista derivada** (`visibleTasks` en `TasksViewModel`): solo cambia qué se muestra. La lista original `_tasks` no se modifica, y buscar o filtrar no consulta de nuevo la API.
+- Si ninguna tarea coincide se muestra "No hay resultados para estos filtros.", que es distinto del estado vacío de la API.
+- Accesibilidad: los botones de icono tienen `tooltip`, los íconos de estado llevan etiqueta semántica (Completada / Pendiente) y el estado no depende solo del color.
+- Pruebas: `test/tasks_filter_test.dart`.
